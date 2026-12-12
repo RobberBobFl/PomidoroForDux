@@ -345,7 +345,7 @@ PluginComponent {
     }
 
     IpcHandler {
-        target: "pomodoroForDux"
+        target: "PomodoroForDux"
 
         function resetTimer(): string {
             root.resetTimer();

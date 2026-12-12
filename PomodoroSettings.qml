@@ -7,7 +7,7 @@ import "PomodoroSounds.js" as PomodoroSounds
 
 PluginSettings {
     id: root
-    pluginId: "pomodoroForDux"
+    pluginId: "PomodoroForDux"
 
     property int currentVolume: 80
 

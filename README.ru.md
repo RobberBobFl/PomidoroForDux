@@ -1,6 +1,6 @@
 [English](README.md) | **Русский**
 
-# Pomodoro Focus (`pomodoroForDux`)
+# Pomodoro Focus (`PomodoroForDux`)
 
 Кастомный плагин таймера Помодоро для **Dux Modular Shell (DMS)**.
 
@@ -34,14 +34,14 @@
 ### Вариант 1: клонировать напрямую в папку плагинов DMS
 
 ```bash
-git clone https://github.com/RobberBobFl/PomidoroForDux.git ~/.config/dms/plugins/pomodoroForDux
+git clone https://github.com/RobberBobFl/PomidoroForDux.git ~/.config/dms/plugins/PomodoroForDux
 ```
 
 ### Вариант 2: клонировать в отдельную папку и подключить симлинком
 
 ```bash
 git clone https://github.com/RobberBobFl/PomidoroForDux.git ~/PomidoroForDux
-ln -s ~/PomidoroForDux ~/.config/dms/plugins/pomodoroForDux
+ln -s ~/PomidoroForDux ~/.config/dms/plugins/PomodoroForDux
 ```
 
 > Если используешь SSH, замени адрес на `git@github.com:RobberBobFl/PomidoroForDux.git`.
@@ -54,18 +54,18 @@ ln -s ~/PomidoroForDux ~/.config/dms/plugins/pomodoroForDux
    ```
 2. Включи плагин **Pomodoro Focus** в **Настройки DMS → Плагины / Виджеты панели** или через терминал:
    ```bash
-   dms ipc call plugins enable pomodoroForDux
+   dms ipc call plugins enable PomodoroForDux
    ```
 3. Добавь виджет **Pomodoro Focus** на панель (DankBar) и/или карточку **Pomodoro** в режиме редактирования **Обзора**.
 
 ## Управление через IPC
 
 ```bash
-dms ipc call pomodoroForDux toggleTimer
-dms ipc call pomodoroForDux resetTimer
-dms ipc call pomodoroForDux startWork
-dms ipc call pomodoroForDux startShortBreak
-dms ipc call pomodoroForDux startLongBreak
+dms ipc call PomodoroForDux toggleTimer
+dms ipc call PomodoroForDux resetTimer
+dms ipc call PomodoroForDux startWork
+dms ipc call PomodoroForDux startShortBreak
+dms ipc call PomodoroForDux startLongBreak
 ```
 
 ## Структура проекта

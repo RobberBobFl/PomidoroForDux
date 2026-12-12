@@ -1,5 +1,5 @@
 {
-    "id": "pomodoroForDux",
+    "id": "PomodoroForDux",
     "name": "Pomodoro Focus",
     "description": "Custom Pomodoro timer with configurable durations, per-event sounds, and Overview card",
     "version": "1.0.0",

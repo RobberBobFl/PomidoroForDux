@@ -1,6 +1,6 @@
 **English** | [Русский](README.ru.md)
 
-# Pomodoro Focus (`pomodoroForDux`)
+# Pomodoro Focus (`PomodoroForDux`)
 
 A custom Pomodoro timer plugin for **Dux Modular Shell (DMS)**.
 
@@ -34,14 +34,14 @@ A custom Pomodoro timer plugin for **Dux Modular Shell (DMS)**.
 ### Option 1: Clone directly into the DMS plugins directory
 
 ```bash
-git clone https://github.com/RobberBobFl/PomidoroForDux.git ~/.config/dms/plugins/pomodoroForDux
+git clone https://github.com/RobberBobFl/PomidoroForDux.git ~/.config/dms/plugins/PomodoroForDux
 ```
 
 ### Option 2: Clone elsewhere and symlink it
 
 ```bash
 git clone https://github.com/RobberBobFl/PomidoroForDux.git ~/PomidoroForDux
-ln -s ~/PomidoroForDux ~/.config/dms/plugins/pomodoroForDux
+ln -s ~/PomidoroForDux ~/.config/dms/plugins/PomodoroForDux
 ```
 
 > If you prefer SSH, replace the URL with `git@github.com:RobberBobFl/PomidoroForDux.git`.
@@ -54,18 +54,18 @@ ln -s ~/PomidoroForDux ~/.config/dms/plugins/pomodoroForDux
    ```
 2. Enable **Pomodoro Focus** in **DMS Settings → Plugins / Bar Widgets**, or via CLI:
    ```bash
-   dms ipc call plugins enable pomodoroForDux
+   dms ipc call plugins enable PomodoroForDux
    ```
 3. Add the **Pomodoro Focus** widget to DankBar and/or add the **Pomodoro** card in Dash Overview edit mode.
 
 ## IPC Control
 
 ```bash
-dms ipc call pomodoroForDux toggleTimer
-dms ipc call pomodoroForDux resetTimer
-dms ipc call pomodoroForDux startWork
-dms ipc call pomodoroForDux startShortBreak
-dms ipc call pomodoroForDux startLongBreak
+dms ipc call PomodoroForDux toggleTimer
+dms ipc call PomodoroForDux resetTimer
+dms ipc call PomodoroForDux startWork
+dms ipc call PomodoroForDux startShortBreak
+dms ipc call PomodoroForDux startLongBreak
 ```
 
 ## Project Structure

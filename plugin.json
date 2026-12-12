@@ -1,0 +1,66 @@
+{
+    "id": "pomodoroForDux",
+    "name": "Pomodoro Focus",
+    "description": "Custom Pomodoro timer with configurable durations, per-event sounds, and Overview card",
+    "version": "1.0.0",
+    "license": "MIT",
+    "author": "RobberBobFl",
+    "icon": "timer",
+    "type": "composite",
+    "capabilities": [
+        "daemon",
+        "dankbar-widget",
+        "dash-card"
+    ],
+    "components": {
+        "daemon": "./PomodoroDaemon.qml",
+        "widget": "./PomodoroWidget.qml",
+        "dashCard": "./PomodoroCard.qml"
+    },
+    "dash": {
+        "icon": "timer",
+        "title": "Pomodoro",
+        "card": {
+            "icon": "timer",
+            "title": "Pomodoro",
+            "w": 2,
+            "h": 1,
+            "minW": 1,
+            "minH": 1,
+            "maxW": 3,
+            "maxH": 2
+        },
+        "options": [
+            {
+                "key": "showControls",
+                "text": "Show controls",
+                "type": "toggle",
+                "def": true
+            },
+            {
+                "key": "showProgress",
+                "text": "Show progress bar",
+                "type": "toggle",
+                "def": true
+            },
+            {
+                "key": "tone",
+                "text": "Tone",
+                "type": "choice",
+                "def": "",
+                "choices": [
+                    { "value": "", "text": "Surface" },
+                    { "value": "primary", "text": "Primary" },
+                    { "value": "secondary", "text": "Secondary" },
+                    { "value": "tertiary", "text": "Tertiary" }
+                ]
+            }
+        ]
+    },
+    "settings": "./PomodoroSettings.qml",
+    "permissions": [
+        "settings_read",
+        "settings_write"
+    ],
+    "requires_dms": ">=2.0.0"
+}

@@ -34,6 +34,104 @@ PluginSettings {
         }
     }
 
+    component SliderControl: Column {
+        id: sliderRoot
+
+        required property string settingKey
+        required property string label
+        property string description: ""
+        property int defaultValue: 0
+        property int minimum: 0
+        property int maximum: 100
+        property string unit: ""
+        property string startIcon: ""
+        property string endIcon: ""
+        property int value: defaultValue
+        property bool initialized: false
+
+        width: parent.width
+        spacing: Theme.spacingXS
+
+        function loadValue() {
+            if (!root.pluginService)
+                return;
+            const raw = Number(root.loadValue(settingKey, defaultValue));
+            const loaded = isNaN(raw) ? defaultValue : Math.max(minimum, Math.min(maximum, Math.round(raw)));
+            initialized = false;
+            value = loaded;
+            initialized = true;
+        }
+
+        function commitValue(newVal) {
+            const clamped = Math.max(minimum, Math.min(maximum, Math.round(newVal)));
+            if (value !== clamped)
+                value = clamped;
+            if (initialized && root.pluginService)
+                root.saveValue(settingKey, clamped);
+        }
+
+        Component.onCompleted: Qt.callLater(loadValue)
+
+        Connections {
+            target: root
+            function onPluginServiceChanged() {
+                sliderRoot.loadValue();
+            }
+        }
+
+        Row {
+            width: parent.width
+            spacing: Theme.spacingM
+
+            Column {
+                width: parent.width - valueBadge.width - Theme.spacingM
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 2
+
+                StyledText {
+                    text: sliderRoot.label
+                    font.pixelSize: Theme.fontSizeMedium
+                    font.weight: Theme.fontWeightMedium
+                    color: Theme.surfaceText
+                    width: parent.width
+                }
+
+                StyledText {
+                    text: sliderRoot.description
+                    font.pixelSize: Theme.fontSizeSmall
+                    color: Theme.surfaceVariantText
+                    width: parent.width
+                    wrapMode: Text.WordWrap
+                    visible: sliderRoot.description !== ""
+                }
+            }
+
+            StyledText {
+                id: valueBadge
+                anchors.verticalCenter: parent.verticalCenter
+                text: sliderRoot.value + sliderRoot.unit
+                font.pixelSize: Theme.fontSizeMedium
+                font.weight: Theme.fontWeightMedium
+                color: Theme.primary
+            }
+        }
+
+        DSlider {
+            width: parent.width
+            value: sliderRoot.value
+            minimum: sliderRoot.minimum
+            maximum: sliderRoot.maximum
+            startIcon: sliderRoot.startIcon
+            endIcon: sliderRoot.endIcon
+            unit: sliderRoot.unit
+            wheelEnabled: false
+            upDownKeysStep: false
+            onSliderValueChanged: newValue => {
+                sliderRoot.commitValue(newValue);
+            }
+        }
+    }
+
     component DurationSetting: Column {
         id: durationRoot
 
@@ -357,7 +455,7 @@ PluginSettings {
                 maximum: 90
             }
 
-            SliderSetting {
+            SliderControl {
                 settingKey: "longBreakFrequency"
                 label: "Long Break Frequency"
                 description: "Start a long break after this many pomodoros"
@@ -394,7 +492,7 @@ PluginSettings {
                 defaultValue: true
             }
 
-            SliderSetting {
+            SliderControl {
                 settingKey: "soundVolume"
                 label: "Timer Sound Volume"
                 description: "Separate volume level for Pomodoro alerts"

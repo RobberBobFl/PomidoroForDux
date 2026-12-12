@@ -34,15 +34,17 @@
 ### Вариант 1: клонировать напрямую в папку плагинов DMS
 
 ```bash
-git clone git@github.com:RobberBobFl/PomidoroForDux.git ~/.config/dms/plugins/pomodoroForDux
+git clone https://github.com/RobberBobFl/PomidoroForDux.git ~/.config/dms/plugins/pomodoroForDux
 ```
 
 ### Вариант 2: клонировать в отдельную папку и подключить симлинком
 
 ```bash
-git clone git@github.com:RobberBobFl/PomidoroForDux.git ~/PomidoroForDux
+git clone https://github.com/RobberBobFl/PomidoroForDux.git ~/PomidoroForDux
 ln -s ~/PomidoroForDux ~/.config/dms/plugins/pomodoroForDux
 ```
+
+> Если используешь SSH, замени адрес на `git@github.com:RobberBobFl/PomidoroForDux.git`.
 
 ### Активация
 

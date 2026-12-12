@@ -34,15 +34,17 @@ A custom Pomodoro timer plugin for **Dux Modular Shell (DMS)**.
 ### Option 1: Clone directly into the DMS plugins directory
 
 ```bash
-git clone git@github.com:RobberBobFl/PomidoroForDux.git ~/.config/dms/plugins/pomodoroForDux
+git clone https://github.com/RobberBobFl/PomidoroForDux.git ~/.config/dms/plugins/pomodoroForDux
 ```
 
 ### Option 2: Clone elsewhere and symlink it
 
 ```bash
-git clone git@github.com:RobberBobFl/PomidoroForDux.git ~/PomidoroForDux
+git clone https://github.com/RobberBobFl/PomidoroForDux.git ~/PomidoroForDux
 ln -s ~/PomidoroForDux ~/.config/dms/plugins/pomodoroForDux
 ```
+
+> If you prefer SSH, replace the URL with `git@github.com:RobberBobFl/PomidoroForDux.git`.
 
 ### Activation
 
